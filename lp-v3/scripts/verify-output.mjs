@@ -23,8 +23,20 @@ async function scan(dir) {
 }
 await scan(directory);
 const sitemap=await readFile(join(directory,'sitemap.xml'),'utf8');
-assert.equal((sitemap.match(/<loc>/g)||[]).length,production?2:0);
+assert.equal((sitemap.match(/<loc>/g)||[]).length,production?3:0);
 assert(!sitemap.includes('/en/')&&!sitemap.includes('/assets/'));
+const lineUrl = 'https://connect-mkt.jp/line-lp/';
+assert.equal(sitemap.includes(`<loc>${lineUrl}</loc>`), production);
+const homeHtml = await readFile(join(directory, 'index.html'), 'utf8');
+assert(homeHtml.includes('href="/line-lp/"'));
+assert(homeHtml.includes('lp_navigation_click'));
+const lineHtml = await readFile(join(directory, 'line-lp/index.html'), 'utf8');
+assert(lineHtml.includes(`content="${production ? 'index,follow' : 'noindex,nofollow'}"`));
+assert(lineHtml.includes(`rel="canonical" href="${lineUrl}"`));
+assert(lineHtml.includes(`property="og:url" content="${lineUrl}"`));
+assert.equal((lineHtml.match(/<a\b[^>]*href="https:\/\/connect-mkt\.jp\/s\/line"/g)||[]).length, 4);
+assert(lineHtml.includes('class="official-link" href="https://connect-mkt.jp/"'));
+assert(lineHtml.includes('line_cta_click') && lineHtml.includes('lp_navigation_click'));
 const robots=await readFile(join(directory,'robots.txt'),'utf8');
 assert(production?robots.includes('Sitemap: https://connect-mkt.jp/sitemap.xml'):robots.includes('Disallow: /'));
 console.log(`Verified ${production?'production':'preview'} output: ${directory}`);
