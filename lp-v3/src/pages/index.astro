@@ -47,4 +47,38 @@ const steps = [['ご相談・ヒアリング','目的や現状、お困りごと
 <section id="process" class="section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">{hasProjects ? '04' : '03'} / PROCESS</p><h2>相談から、その次の一手まで。</h2></div><p>進め方と対応範囲を、<br/>一つひとつ確認しながら進めます。</p></div><ol class="steps">{steps.map(([title,body],i) => <li><span class="step-number">0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol><div class="process-note"><strong>納品物には「次の一手メモ」がつきます。</strong><p>制作・実装案件では、簡潔な「次の一手メモ」をお渡しします。納品後も、次に何をすればよいかがわかるように。継続契約は必須ではありません。追加作業は、別途合意・お見積もりのうえ対応します。</p></div></div></section>
 <Faq sectionNumber={hasProjects ? '05' : '04'}/>
 <section id="contact" class="section contact"><div class="wrap contact-grid"><div><p class="eyebrow">{hasProjects ? '06' : '05'} / CONTACT</p><h2>まだ、まとまって<br/>いないご相談でも。</h2><p>「ページを見直したい」「広告を始めたい」<br/>「日々の対応を、もう少し楽にしたい」。<br/>今のお困りごとを、お聞かせください。</p><div class="contact-note"><strong>お問い合わせについて</strong><p>フォームはTallyを利用しています。個人情報の取り扱いは<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p></div></div><ContactForm/></div></section>
+<section id="free-resources" class="section free-resources" aria-labelledby="free-resources-title">
+  <div class="wrap">
+    <div class="resources-panel">
+      <div><p class="eyebrow">FREE RESOURCES</p><h2 id="free-resources-title">AIとともに、事業を育てるための実践ガイド。</h2><p>Connect Marketingが実践している発信・集客・AIによる事業構築のノウハウを、無料で公開しています。</p></div>
+      <ul class="resources-list"><li><span>01 / PDF</span>生成AIに見つけてもらうための記事の積み上げ運用ガイド</li><li><span>02 / PDF</span>Museと事業構築をする方法</li><li><span>03 / CONSULTATION</span>30分の無料コンサルティング</li></ul>
+      <a class="resources-link" href="/line-lp/" data-cm-event="lp_navigation_click">無料特典の詳細を見る <span aria-hidden="true">↗</span></a>
+      <p class="resources-note">LINE友だち追加後、「資料」と送信すると受け取れます。</p>
+    </div>
+  </div>
+</section>
+<style>
+  .free-resources{background:#f5f8f5;border-top:1px solid #e0e8e5;padding-block:56px}
+  .resources-panel{max-width:980px;margin:auto;padding:clamp(20px,4vw,40px);border:1px solid #dbe5df;border-radius:12px;background:#fff;display:grid;gap:20px}
+  .resources-panel h2{font-size:clamp(23px,3vw,32px);line-height:1.55;margin:10px 0 12px;color:#173047}
+  .resources-panel p:not(.eyebrow){color:#566573;font-size:15px;line-height:1.85}
+  .resources-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .resources-list li{min-width:0;padding:16px;background:#f3f7f3;border-radius:8px;font-size:14px;line-height:1.75;font-weight:700;color:#173047}
+  .resources-list span{display:block;color:#247f76;font-size:11px;letter-spacing:.06em;margin-bottom:6px}
+  .resources-link{display:inline-flex;justify-content:space-between;align-items:center;gap:20px;min-height:48px;width:fit-content;padding:10px 18px;border:1px solid #247f76;color:#1c665e;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none}
+  .resources-link:hover{background:#eef5f1}.resources-link:focus-visible{outline:3px solid #247f76;outline-offset:3px}
+  .resources-panel .resources-note{font-size:12px!important;margin-top:-10px}
+  @media(max-width:767px){.free-resources{padding-block:36px}.resources-list{grid-template-columns:1fr;gap:8px}.resources-list li{padding:12px 14px}.resources-link{width:100%}}
+</style>
+<script is:inline>
+  (() => {
+    const link = document.querySelector('[data-cm-event="lp_navigation_click"]');
+    if (!link) return;
+    link.addEventListener('click', () => {
+      const params = { from_page: 'home', to_page: 'line_lp', link_position: 'free_resources' };
+      if (typeof window.gtag === 'function') window.gtag('event', 'lp_navigation_click', params);
+      else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'lp_navigation_click', ...params });
+    });
+  })();
+</script>
 </Layout>
